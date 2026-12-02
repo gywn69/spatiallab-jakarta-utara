@@ -1,0 +1,10 @@
+const line=(color,width,dash)=>new ol.style.Stroke({color,width,lineDash:dash});const fill=color=>new ol.style.Fill({color});
+export const polygon=(color,width,inside='transparent')=>new ol.style.Style({stroke:line(color,width),fill:fill(inside)});
+export const point=(color,r)=>new ol.style.Style({image:new ol.style.Circle({radius:r,fill:fill(color),stroke:line('#fff',1)})});
+export const roadClasses={'1':polygon('#7c8a90',1.7),'2':polygon('#96a4a9',1.25),'3':polygon('#a9b6ba',.9),'4':polygon('#c5ced0',.65)};
+export const floodStyles=[polygon('#b38b45',1.2,'#d5b05a35'),polygon('#b36c42',1.3,'#cd895345'),polygon('#9b493e',1.5,'#b7654d50')];
+export const band=n=>n<=2?'low':n<=4?'mid':'high';
+export const floodStyle=f=>floodStyles[['low','mid','high'].indexOf(band(+f.get('perulangan')))];
+export const transitStyles={ordinary:point('#427c78',3),station:point('#245b76',5),unknown:point('#929e9f',2.5)};
+export const exposureLine=polygon('#a54d3b',2.25),exposurePoint=point('#a54d3b',4.5);
+export const outStyles={line:polygon('#215d70',3),area:polygon('#215d70',2,'#215d7020'),baseline:new ol.style.Style({stroke:line('#75858c',4,[6,5])}),scenario:polygon('#215d70',3.1),point:point('#215d70',5)};

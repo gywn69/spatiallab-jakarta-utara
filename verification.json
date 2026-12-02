@@ -1,0 +1,126 @@
+{
+  "regression": "PASS",
+  "stats": {
+    "roadCount": 17321,
+    "stopCount": 1043,
+    "floodCount": 18,
+    "roadTotalM": 2655926.97,
+    "exposedRoadM": 340487.58,
+    "exposedRoadCount": 2320,
+    "exposedStopCount": 181,
+    "floodAreaM2": 14292204.18,
+    "nodeCount": 48453,
+    "edgeCount": 57799
+  },
+  "districts": [
+    {
+      "name": "Kelapa Gading",
+      "road_m": 387552.9,
+      "exposed_m": 135092.46,
+      "floods": 3,
+      "share": 34.858
+    },
+    {
+      "name": "Cilincing",
+      "road_m": 534065.44,
+      "exposed_m": 77801.38,
+      "floods": 3,
+      "share": 14.568
+    },
+    {
+      "name": "Koja",
+      "road_m": 268231.38,
+      "exposed_m": 36081.25,
+      "floods": 7,
+      "share": 13.452
+    },
+    {
+      "name": "Pademangan",
+      "road_m": 258550.9,
+      "exposed_m": 25480.62,
+      "floods": 2,
+      "share": 9.855
+    },
+    {
+      "name": "Tanjung Priok",
+      "road_m": 518006.73,
+      "exposed_m": 48033.34,
+      "floods": 2,
+      "share": 9.273
+    },
+    {
+      "name": "Penjaringan",
+      "road_m": 689519.62,
+      "exposed_m": 17998.43,
+      "floods": 1,
+      "share": 2.61
+    }
+  ],
+  "blocked_edges": 7275,
+  "before": {
+    "GenanganBerulang_2.js": {
+      "raw_bytes": 125973,
+      "gzip_bytes": 46941
+    },
+    "JakartaUtara_1.js": {
+      "raw_bytes": 464814,
+      "gzip_bytes": 145433
+    },
+    "JaringanJalan_3.js": {
+      "raw_bytes": 9453378,
+      "gzip_bytes": 1969752
+    },
+    "TransportasiUmum_4.js": {
+      "raw_bytes": 291302,
+      "gzip_bytes": 24024
+    },
+    "analysis.js": {
+      "raw_bytes": 3249632,
+      "gzip_bytes": 867496
+    },
+    "districts.js": {
+      "raw_bytes": 604,
+      "gzip_bytes": 282
+    }
+  },
+  "after": {
+    "analysis.json": {
+      "raw_bytes": 420200,
+      "gzip_bytes": 88349
+    },
+    "boundary.geojson": {
+      "raw_bytes": 237157,
+      "gzip_bytes": 47502
+    },
+    "flood_recurrent.geojson": {
+      "raw_bytes": 65845,
+      "gzip_bytes": 14327
+    },
+    "network.json": {
+      "raw_bytes": 324530,
+      "gzip_bytes": 142132
+    },
+    "roads.topojson": {
+      "raw_bytes": 4355028,
+      "gzip_bytes": 715648
+    },
+    "transit.geojson": {
+      "raw_bytes": 254938,
+      "gzip_bytes": 20931
+    }
+  },
+  "totals": {
+    "before": {
+      "raw_bytes": 13585703,
+      "gzip_bytes": 3053928
+    },
+    "after": {
+      "raw_bytes": 5657698,
+      "gzip_bytes": 1028889
+    },
+    "initial_after": {
+      "raw_bytes": 5333168,
+      "gzip_bytes": 886757
+    }
+  }
+}

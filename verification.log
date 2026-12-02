@@ -1,0 +1,9 @@
+{'roadCount': 17321, 'stopCount': 1043, 'floodCount': 18, 'roadTotalM': 2655926.97, 'exposedRoadM': 340487.58, 'exposedRoadCount': 2320, 'exposedStopCount': 181, 'floodAreaM2': 14292204.18, 'nodeCount': 48453, 'edgeCount': 57799}
+[{'name': 'Kelapa Gading', 'road_m': 387552.9, 'exposed_m': 135092.46, 'floods': 3, 'share': 34.858}, {'name': 'Cilincing', 'road_m': 534065.44, 'exposed_m': 77801.38, 'floods': 3, 'share': 14.568}, {'name': 'Koja', 'road_m': 268231.38, 'exposed_m': 36081.25, 'floods': 7, 'share': 13.452}, {'name': 'Pademangan', 'road_m': 258550.9, 'exposed_m': 25480.62, 'floods': 2, 'share': 9.855}, {'name': 'Tanjung Priok', 'road_m': 518006.73, 'exposed_m': 48033.34, 'floods': 2, 'share': 9.273}, {'name': 'Penjaringan', 'road_m': 689519.62, 'exposed_m': 17998.43, 'floods': 1, 'share': 2.61}]
+PASS exact original stats, district rows, exposure lengths, graph nodes and edges. Blocked: 7275
+
+--- Browser offline smoke test (before final zero-length display span cleanup) ---
+PASS: overview, district CSV, transit service filter, flood hotspot, isochrone, routing, buffer, heatmap, distance, frequency/layer toggles, mobile. FINAL ERRORS [] CONSOLE []
+Final repeat after display-span cleanup reached network test, then harness timed out; no complete final browser run claimed.
+
+Live HTTP and Esri tile verification: blocked by environment. Static asset paths and JS syntax checked.
