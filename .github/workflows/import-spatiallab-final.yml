@@ -1,0 +1,37 @@
+name: Import final SpatialLab package (one time)
+on:
+  push:
+    branches: [spatiallab-final-rubrik]
+    paths: ['.github/workflows/import-spatiallab-final.yml']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify archive, extract and commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=SpatialLab_Jakarta_Utara_FINAL_Rubrik.zip
+          echo 'b1be23f4ab9645b3b87c41beb09a43da19509b18441930104bffb1d13cda36fc  SpatialLab_Jakarta_Utara_FINAL_Rubrik.zip' | sha256sum -c -
+          python - <<'PY'
+          import pathlib, zipfile, subprocess
+          with zipfile.ZipFile('SpatialLab_Jakarta_Utara_FINAL_Rubrik.zip') as z:
+              names = [n for n in z.namelist() if not n.endswith('/')]
+              assert len(names) == 206 and 'index.html' in names and '.nojekyll' in names
+              assert all(not pathlib.PurePosixPath(n).is_absolute() and '..' not in pathlib.PurePosixPath(n).parts and not n.startswith(('.git/', '.github/')) for n in names)
+              assert z.testzip() is None
+              z.extractall('.')
+              for n in names:
+                  assert pathlib.Path(n).read_bytes() == z.read(n), n
+              subprocess.run(['git', 'add', '-f', '--', *names], check=True)
+              print('Verified and staged all 206 files')
+          PY
+          git rm -- "$archive"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Import final SpatialLab WebGIS and rubric documentation'
+          git push origin HEAD:refs/heads/spatiallab-final-rubrik
