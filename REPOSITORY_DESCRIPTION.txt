@@ -1,0 +1,1 @@
+WebGIS interaktif untuk menganalisis paparan genangan berulang, aksesibilitas transportasi, dan konektivitas jaringan jalan di Jakarta Utara melalui visualisasi dan analisis spasial berbasis web.

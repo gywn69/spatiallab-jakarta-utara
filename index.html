@@ -1,7 +1,111 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SpatialLab | Genangan & mobilitas Jakarta Utara</title><link rel="stylesheet" href="resources/ol.css"><link rel="stylesheet" href="style.css"></head>
-<body><main id="map" aria-label="Peta analisis Jakarta Utara"></main><header><div class="brand"><span class="brandmark" aria-hidden="true">S</span><div><b>SpatialLab</b><small>Jakarta Utara</small></div></div><div class="project">Genangan &amp; mobilitas</div><div class="search"><input id="search" aria-label="Cari fitur" placeholder="Cari jalan, halte, lokasi genangan…" autocomplete="off"><div id="suggest" hidden></div></div><button id="home" title="Cakupan studi">Cakupan studi</button></header>
-<aside id="panel" class="panel"><div class="panel-head"><div><small id="scopeLabel">JAKARTA UTARA</small><h1 id="panelTitle">Paparan infrastruktur</h1></div><button id="collapse" aria-label="Ciutkan panel" aria-expanded="true">−</button></div><div id="panelBody"><nav class="tabs" aria-label="Analisis"><button data-tool="exposure" aria-pressed="true">Paparan</button><button data-tool="iso" aria-pressed="false">Akses</button><button data-tool="route" aria-pressed="false">Rute</button></nav><div id="settings"></div><section id="result" aria-live="polite"><p>Memuat data spasial…</p></section><section id="inspector" hidden></section><div class="actions"><button id="report" disabled>CSV</button><button id="export" disabled>GeoJSON</button><button id="clear">Reset</button></div></div></aside>
-<nav class="rail" aria-label="Kontrol peta"><button id="layersBtn" title="Layer dan peta dasar" aria-label="Layer dan peta dasar"><svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></button><button id="toolsBtn" title="Alat spasial" aria-label="Alat spasial"><svg viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21zM7 12l3 3m1-7 3 3m1-7 3 3"/></svg></button><button id="plus" title="Perbesar" aria-label="Perbesar">+</button><button id="minus" title="Perkecil" aria-label="Perkecil">−</button><button id="fit" title="Cakupan studi" aria-label="Cakupan studi"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button></nav>
-<aside id="drawer" class="drawer" hidden><div class="drawer-head"><b id="drawerTitle">Layer peta</b><button id="closeDrawer" aria-label="Tutup">×</button></div><div id="layersBody"><div id="layerList"></div><label>Frekuensi poligon (visual)<select id="freq"><option value="all">Semua frekuensi</option><option value="low">1–2 kali</option><option value="mid">3–4 kali</option><option value="high">5 kali atau lebih</option></select></label><p class="note">Filter ini hanya mengubah poligon pada peta; statistik paparan dan skenario memakai union seluruh genangan.</p><label>Peta dasar<select id="base"><option value="light">Esri Light Gray</option><option value="streets">Esri Street Map</option><option value="imagery">Esri World Imagery</option><option value="none">Tanpa basemap (offline)</option></select></label></div><div id="toolsBody" hidden><button data-tool="inspect">Inspeksi fitur</button><button data-tool="distance">Ukur jarak</button><button data-tool="area">Ukur luas</button><button data-tool="buffer">Buffer transportasi</button><button data-tool="heat">Kepadatan relatif</button></div></aside>
-<div id="legend" class="legend" aria-label="Legenda peta"></div><div id="loading" role="status">Memuat batas wilayah dan data analisis…</div><footer><span id="coords">WGS 84</span><span id="scale"></span><span id="tileStatus">Esri</span><button id="methodBtn">Metode &amp; sumber</button></footer><dialog id="method"><h2>Metode &amp; sumber</h2><p>Jakarta Utara. Dataset pengguna dari ekspor QGIS: batas kota, poligon genangan berulang, garis jalan, dan titik transportasi. Periode pengamatan tidak tersedia pada metadata sumber.</p><p>Paparan: panjang irisan geometris dengan union poligon dalam UTM 48S. Kecamatan berdasarkan atribut jalan, bukan poligon kecamatan. Rute layanan berdasarkan kode titik, bukan trase. Skenario mengeluarkan semua sisi jaringan yang beririsan; jaringan dua arah dan kecepatan tetap. Bukan navigasi atau informasi banjir aktual.</p><button id="closeMethod">Tutup</button></dialog><script src="resources/ol.js" defer></script><script type="module" src="app.js"></script></body></html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="WebGIS paparan genangan berulang dan simulasi aksesibilitas jaringan jalan Jakarta Utara.">
+  <meta name="theme-color" content="#173c47">
+  <title>SpatialLab | Genangan &amp; Mobilitas Jakarta Utara</title>
+  <link rel="stylesheet" href="resources/ol.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar glass">
+    <div class="brand">
+      <span class="brandmark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M5 24 13 10l11 7 7-6M5 24l12 5 7-12M17 29l14-18"/><circle cx="5" cy="24" r="2"/><circle cx="13" cy="10" r="2"/><circle cx="24" cy="17" r="2"/><circle cx="17" cy="29" r="2"/><circle cx="31" cy="11" r="2"/></svg></span>
+      <div class="brandcopy"><strong>SpatialLab</strong><h1>Genangan &amp; Mobilitas Jakarta Utara</h1><p>Peta paparan genangan berulang terhadap jalan dan titik transportasi, serta simulasi konektivitas jaringan di Jakarta Utara.</p></div>
+      <button id="methodBtn" class="icon-btn info-btn" title="Abstrak, metode dan sumber data" aria-label="Abstrak, metode dan sumber data"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.2"/></svg></button>
+    </div>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
+      <input id="search" aria-label="Cari fitur" placeholder="Cari jalan, halte, atau genangan" autocomplete="off" aria-controls="suggest" aria-expanded="false">
+      <select id="searchScope" aria-label="Jenis fitur pencarian"><option value="all">Semua</option><option value="road">Jalan</option><option value="transit">Transit</option><option value="flood">Genangan</option></select>
+      <div id="suggest" hidden></div>
+    </div>
+  </header>
+
+  <main id="map" aria-label="Peta analisis Jakarta Utara"></main>
+  <div id="fastPreview" aria-hidden="true"><img src="data/fast/preview.webp" alt="" fetchpriority="high" decoding="async"></div>
+  <aside id="panel" class="panel glass">
+    <div class="panel-head">
+      <div><span class="scope" id="scopeLabel">Jakarta Utara</span><h2 id="panelTitle">Paparan infrastruktur</h2><p id="compactSummary" hidden>Memuat data…</p></div>
+      <button id="collapse" aria-label="Buka panel analisis" aria-expanded="false" title="Buka atau tutup panel analisis">Buka</button>
+    </div>
+    <div id="panelBody" hidden>
+      <nav class="tabs" aria-label="Mode analisis">
+        <button data-tool="exposure" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 16H3L12 3zM12 9v4m0 3v.1"/></svg>Paparan</button>
+        <button data-tool="iso" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>Akses</button>
+        <button data-tool="route" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h7a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h9"/></svg>Rute</button>
+      </nav>
+      <div id="settings"></div>
+      <section id="result" aria-live="polite"><p class="note">Memuat data spasial…</p></section>
+      <section id="inspector" hidden></section>
+      <div class="actions"><div class="action-row"><button id="report" title="Unduh tabel analisis dalam CSV" disabled>CSV</button><button id="export" title="Unduh geometri hasil analisis" disabled>GeoJSON</button><button id="clear" title="Reset analisis">Reset</button></div></div>
+    </div>
+  </aside>
+
+  <nav class="rail glass" aria-label="Kontrol peta">
+    <button id="layersBtn" title="Layer dan legenda" aria-label="Layer dan peta dasar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span class="rail-label">Layer</span></button>
+    <button id="toolsBtn" title="Alat analisis spasial" aria-label="Alat analisis spasial" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21zM7 12l3 3m1-7 3 3"/></svg><span class="rail-label">Analisis</span></button>
+    <button id="distanceBtn" data-tool="distance" title="Ukur jarak" aria-label="Ukur jarak" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 18 18 3l3 3L6 21zM8 13l3 3m1-7 3 3m1-7 3 3"/></svg><span class="rail-label">Jarak</span></button>
+    <button id="areaBtn" data-tool="area" title="Ukur luas" aria-label="Ukur luas" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z" stroke-dasharray="3 2"/><circle cx="5" cy="5" r="1.5"/><circle cx="19" cy="5" r="1.5"/><circle cx="19" cy="19" r="1.5"/><circle cx="5" cy="19" r="1.5"/></svg><span class="rail-label">Luas</span></button>
+    <span class="rail-divider"></span>
+    <button id="plus" title="Perbesar" aria-label="Perbesar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button id="minus" title="Perkecil" aria-label="Perkecil"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="fit" title="Cakupan studi" aria-label="Cakupan studi"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button>
+    <button id="locate" title="Lokasi saya" aria-label="Lokasi saya"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button>
+  </nav>
+
+  <aside id="drawer" class="drawer glass" hidden>
+    <div class="drawer-head"><b id="drawerTitle">Layer &amp; legenda</b><button id="closeDrawer" class="icon-btn" aria-label="Tutup panel">×</button></div>
+    <div id="layersBody">
+      <div class="base-picker"><label>Peta dasar<select id="base"><option value="light" selected>Esri Light Gray</option><option value="none">Tanpa peta dasar (offline)</option><option value="streets">Esri Street Map</option><option value="imagery">Esri World Imagery</option></select></label><small id="baseInfo" role="status">Memuat peta dasar…</small></div>
+      <div id="layerList" class="layer-list" aria-label="Daftar layer dengan legenda"></div>
+      <details class="drawer-section layer-options"><summary>Filter tampilan</summary>
+        <label>Frekuensi genangan<select id="freq"><option value="all">Semua frekuensi</option><option value="low">1–2 kali</option><option value="mid">3–4 kali</option><option value="high">5 kali atau lebih</option></select></label>
+        <label>Kelas jalan<select id="roadFilter"><option value="all">Semua kelas</option><option value="1">Arteri</option><option value="2">Kolektor</option><option value="3">Lokal</option><option value="4">Lingkungan</option></select></label>
+        <p class="note">Tampilan lokal menggunakan cache raster. Detail vektor dimuat saat dibutuhkan; filter tidak mengubah analisis.</p>
+      </details>
+      <details class="drawer-section layer-options"><summary>Label, cluster &amp; sorotan</summary>
+        <label class="switch-row"><span>Label fitur</span><input type="checkbox" id="featureLabels"></label>
+        <label class="switch-row"><span>Kelompok titik transit</span><input type="checkbox" id="clusterToggle"></label>
+        <label class="switch-row"><span>Sorot saat kursor bergerak</span><input type="checkbox" id="hoverToggle" checked></label>
+      </details>
+    </div>
+    <div id="toolsBody" hidden>
+      <button data-tool="inspect"><span>Inspeksi fitur</span><small>Atribut objek spasial</small></button>
+      <button data-tool="buffer"><span>Buffer transportasi</span><small>Jangkauan radius</small></button>
+      <button data-tool="query"><span>Query transportasi</span><small>Jenis, nama dan status paparan</small></button>
+      <button data-tool="clip"><span>Clip transportasi</span><small>Potong fitur titik dengan area gambar</small></button>
+      <button data-tool="heat"><span>Kepadatan relatif</span><small>Distribusi titik dan genangan</small></button>
+    </div>
+  </aside>
+
+  <details id="legendBox" class="legend-panel glass" open><summary>Legenda</summary><div id="legend" class="legend" aria-label="Legenda peta"></div></details>
+  <div id="mapPopup" class="map-popup glass" hidden><button id="closePopup" class="icon-btn" aria-label="Tutup popup">×</button><div id="popupContent"></div></div>
+  <div id="hoverHint" class="hover-hint" hidden></div>
+  <div id="toast" class="toast glass" hidden role="status"></div>
+  <div id="loading" class="glass" role="status"><span class="spinner"></span><span id="loadingText">Memuat batas wilayah dan data analisis…</span></div>
+  <footer class="map-status glass"><span class="scale-wrap" aria-label="Skala peta"><span id="scale"></span></span><span id="coords">WGS 84</span><span id="tileStatus">Memuat</span><a class="source-link" href="https://jakartasatu.jakarta.go.id/geoportal" target="_blank" rel="noopener noreferrer">Jakarta Satu</a></footer>
+  <dialog id="method">
+    <div class="dialog-head"><div><h2>Metode &amp; sumber</h2></div><button id="closeMethod" class="icon-btn" aria-label="Tutup">×</button></div>
+    <div class="dialog-body">
+      <h3>Abstrak</h3><p>SpatialLab memetakan paparan genangan berulang terhadap jaringan jalan dan titik transportasi di Jakarta Utara. Analisis irisan spasial mengidentifikasi 340,49 km jalan dan 181 dari 1.043 fitur transportasi yang beririsan dengan 18 poligon genangan. Simulasi jaringan normal dan skenario genangan membantu mengeksplorasi perubahan aksesibilitas serta konektivitas. Hasil berupa skenario eksploratif, bukan kondisi banjir real-time.</p>
+      <h3>Sumber data</h3><p>Keempat layer tematik bersumber dari <a href="https://jakartasatu.jakarta.go.id/geoportal" target="_blank" rel="noopener noreferrer">Jakarta Satu</a>, geoportal Pemerintah Provinsi DKI Jakarta, berdasarkan konfirmasi pemilik proyek.</p>
+      <table class="source-table"><thead><tr><th>Layer</th><th>Geometri</th><th>Jumlah</th></tr></thead><tbody><tr><td>Batas kota</td><td>Poligon</td><td>1</td></tr><tr><td>Genangan berulang</td><td>Poligon</td><td>18</td></tr><tr><td>Jaringan jalan</td><td>Garis</td><td>17.321</td></tr><tr><td>Transportasi</td><td>Titik</td><td>1.043</td></tr></tbody></table>
+      <p class="source-note">Sumber portal: Jakarta Satu, Pemerintah Provinsi DKI Jakarta. Nama dataset resmi dan periode pengamatan spesifik belum tercantum dalam arsip. Peta dasar daring: Esri.</p>
+      <h3>Paparan</h3><p>Irisan geometris terhadap union seluruh poligon genangan dihitung dalam UTM 48S (EPSG:32748). Kecamatan merupakan pengelompokan atribut jalan, bukan hasil clip batas kecamatan.</p>
+      <h3>Mobilitas</h3><p>Algoritma Dijkstra membandingkan jaringan normal dengan skenario yang mengeluarkan seluruh edge beririsan dengan genangan. Jaringan dua arah, kecepatan tetap dan snap maksimum 300 m; tanpa validasi lalu lintas, akses jalan, arah, atau penutupan aktual.</p>
+      <h3>Interpretasi</h3><p>Jangkauan berupa panjang garis, bukan luas layanan. Kode layanan transit menunjukkan keanggotaan titik, bukan trase. Kepadatan relatif bukan probabilitas. Peta default menggunakan raster tampilan untuk jalan dan paparan; detail vektor dimuat saat inspeksi. Metrik kanonik dipertahankan; geometri ekspor tampilan memakai presisi terbatas sebagaimana dijelaskan dalam README. Bukan layanan navigasi atau peta banjir real-time.</p>
+    </div>
+  </dialog>
+  <script>
+    if (location.protocol === "file:") {
+      document.getElementById("loadingText").textContent = "Jangan buka index.html secara langsung. Jalankan START_SPATIALLAB.bat atau python start_local.py.";
+      document.querySelector("#loading .spinner").hidden = true;
+    }
+  </script>
+  <script src="resources/ol.js" defer></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
